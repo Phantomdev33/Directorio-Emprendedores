@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes — EmprendeDir</title>
+  <meta name="description" content="Elegí el plan que mejor se adapta a tu emprendimiento. Empezá gratis o pasá al Premium.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <a href="index.html" class="nav-logo">🚀 EmprendeDir</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="directorio.html">Directorio</a></li>
+        <li><a href="planes.html" class="active" aria-current="page">Planes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <div id="nav-auth" style="display:flex;gap:8px;align-items:center">
+          <a href="registro.html" class="btn btn-outline btn-sm">Registrarme</a>
+          <a href="registro.html#login" class="btn btn-primary btn-sm">Ingresar</a>
+        </div>
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+    <a href="index.html">🏠 Inicio</a>
+    <a href="directorio.html">🔍 Directorio</a>
+    <a href="planes.html" aria-current="page">💎 Planes</a>
+    <a href="registro.html">📝 Registrarme</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+  <!-- HERO -->
+  <section style="background:linear-gradient(135deg,var(--primary),#9333ea);color:#fff;padding:72px 0;text-align:center">
+    <div class="container">
+      <h1 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:800;margin-bottom:12px">Planes para cada etapa<br>de tu emprendimiento</h1>
+      <p style="opacity:.9;font-size:1.05rem;max-width:520px;margin:0 auto">Empieza gratis y escala cuando estés listo. Sin tarjeta de crédito requerida.</p>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="section" id="premium">
+    <div class="container">
+      <div class="plans-grid">
+
+        <!-- FREE -->
+        <div class="plan-card">
+          <div class="plan-icon">🌱</div>
+          <div class="plan-name">Plan Gratuito</div>
+          <div class="plan-price">$0</div>
+          <p class="plan-period">Para siempre</p>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="check">✅</span> Perfil público completo</li>
+            <li class="plan-feature"><span class="check">✅</span> Hasta <strong>5 productos</strong></li>
+            <li class="plan-feature"><span class="check">✅</span> Botón de contacto WhatsApp</li>
+            <li class="plan-feature"><span class="check">✅</span> Botón de enlace Instagram</li>
+            <li class="plan-feature"><span class="check">✅</span> Página pública accesible sin cuenta</li>
+            <li class="plan-feature"><span class="check">✅</span> Foto de portada y logo</li>
+            <li class="plan-feature"><span class="cross" style="color:var(--text-muted)">—</span> <span style="color:var(--text-muted)">Productos ilimitados</span></li>
+            <li class="plan-feature"><span class="cross" style="color:var(--text-muted)">—</span> <span style="color:var(--text-muted)">Perfil destacado</span></li>
+            <li class="plan-feature"><span class="cross" style="color:var(--text-muted)">—</span> <span style="color:var(--text-muted)">Prioridad en búsquedas</span></li>
+            <li class="plan-feature"><span class="cross" style="color:var(--text-muted)">—</span> <span style="color:var(--text-muted)">Badge ⭐ Premium</span></li>
+          </ul>
+          <a href="registro.html" id="free-cta" class="btn btn-outline btn-full btn-lg">Empezar gratis →</a>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="plan-card featured">
+          <div class="plan-badge-top">✨ Más popular</div>
+          <div class="plan-icon">⭐</div>
+          <div class="plan-name">Plan Premium</div>
+          <div class="plan-price"><sup>$</sup>4.999<span>/mes</span></div>
+          <p class="plan-period">Facturación mensual · Cancelá cuando quieras</p>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="check">✅</span> Perfil público completo</li>
+            <li class="plan-feature"><span class="check">✅</span> <strong>Productos ilimitados</strong></li>
+            <li class="plan-feature"><span class="check">✅</span> Botón de contacto WhatsApp</li>
+            <li class="plan-feature"><span class="check">✅</span> Botón de enlace Instagram</li>
+            <li class="plan-feature"><span class="check">✅</span> Página pública accesible sin cuenta</li>
+            <li class="plan-feature"><span class="check">✅</span> Foto de portada y logo</li>
+            <li class="plan-feature"><span class="check">✅</span> <strong>Productos ilimitados</strong></li>
+            <li class="plan-feature"><span class="check">✅</span> <strong>Perfil destacado en el directorio</strong></li>
+            <li class="plan-feature"><span class="check">✅</span> <strong>Prioridad en búsquedas</strong></li>
+            <li class="plan-feature"><span class="check">✅</span> <strong>Badge ⭐ Premium visible</strong></li>
+          </ul>
+          <button id="premium-cta" class="btn btn-primary btn-full btn-lg" onclick="handlePremiumCTA()">⭐ Activar Premium</button>
+          <p style="font-size:.78rem;color:var(--text-muted);margin-top:10px;text-align:center">En el MVP el upgrade es instantáneo y simulado.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section-sm" style="background:var(--bg-secondary)">
+    <div class="container">
+      <h2 class="section-title text-center" style="margin-bottom:32px">Comparación detallada</h2>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;background:var(--bg-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)">
+          <thead>
+            <tr>
+              <th style="padding:16px 20px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg-secondary);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)">Característica</th>
+              <th style="padding:16px 20px;text-align:center;border-bottom:1px solid var(--border);background:var(--bg-secondary);font-weight:700">🌱 Gratis</th>
+              <th style="padding:16px 20px;text-align:center;border-bottom:1px solid var(--border);background:var(--primary-light);font-weight:700;color:var(--primary)">⭐ Premium</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <h2 class="section-title text-center" style="margin-bottom:40px">Preguntas frecuentes</h2>
+      <div id="faq-list" style="display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+  </section>
+
+  <!-- CTA BOTTOM -->
+  <section style="background:var(--bg-secondary);border-top:1px solid var(--border);padding:64px 0;text-align:center">
+    <div class="container">
+      <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:12px">¿Listo para empezar?</h2>
+      <p class="text-muted" style="font-size:1.05rem;margin-bottom:32px">Crea tu perfil gratis en menos de 2 minutos.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="registro.html" class="btn btn-primary btn-lg">🚀 Crear perfil gratis</a>
+        <a href="directorio.html" class="btn btn-outline btn-lg">Explorar directorio</a>
+      </div>
+    </div>
+  </section>
+
+  </main><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 EmprendeDir. Hecho con ❤️ para emprendedores.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const compareRows = [
+      ['Perfil público completo',          '✅', '✅'],
+      ['Foto de portada y logo',           '✅', '✅'],
+      ['Botón de contacto WhatsApp',       '✅', '✅'],
+      ['Enlace a Instagram',               '✅', '✅'],
+      ['Página pública sin cuenta',        '✅', '✅'],
+      ['Límite de productos',              '5',  '∞ Ilimitados'],
+      ['Perfil destacado en directorio',   '❌', '✅'],
+      ['Prioridad en búsquedas',           '❌', '✅'],
+      ['Badge ⭐ Premium',                 '❌', '✅'],
+      ['Soporte prioritario',              '❌', '✅'],
+    ];
+
+    const faqs = [
+      {q: '¿Necesito tarjeta de crédito para el plan gratuito?',
+       a: 'No. El plan gratuito es completamente gratis y no requiere ningún dato de pago.'},
+      {q: '¿Puedo cambiar de plan en cualquier momento?',
+       a: 'Sí. Puedes pasar al plan Premium cuando quieras y también volver al gratuito. No hay contratos ni penalidades.'},
+      {q: '¿Qué pasa con mis productos si bajo de Premium a Gratis?',
+       a: 'Tus productos quedan guardados pero solo se mostrarán los primeros 5. El resto quedará oculto hasta que vuelvas a Premium.'},
+      {q: '¿Qué significa "Perfil destacado"?',
+       a: 'Tu emprendimiento aparece en la sección "Destacados" de la página principal y con mayor prioridad en el directorio y búsquedas.'},
+      {q: '¿Los compradores necesitan cuenta para ver mi perfil?',
+       a: 'No. Cualquier persona puede ver tu perfil público y contactarte sin necesidad de registrarse.'},
+      {q: '¿Cómo me contactan los compradores?',
+       a: 'Directamente por WhatsApp o Instagram desde tu página de perfil. Sin intermediarios.'},
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCompareTable();
+      renderFAQ();
+      updatePlanCTAs();
+    });
+
+    function renderCompareTable() {
+      document.getElementById('compare-tbody').innerHTML = compareRows.map((row, i) => `
+        <tr style="${i % 2 === 0 ? '' : 'background:var(--bg-secondary)'}">
+          <td style="padding:14px 20px;font-size:.9rem;border-bottom:1px solid var(--border)">${row[0]}</td>
+          <td style="padding:14px 20px;text-align:center;border-bottom:1px solid var(--border);font-size:.9rem">${row[1]}</td>
+          <td style="padding:14px 20px;text-align:center;border-bottom:1px solid var(--border);font-size:.9rem;font-weight:${row[2] !== '❌' ? '700' : '400'};color:${row[2] !== '❌' ? 'var(--primary)' : 'var(--text-muted)'}">${row[2]}</td>
+        </tr>`).join('');
+    }
+
+    function renderFAQ() {
+      document.getElementById('faq-list').innerHTML = faqs.map((item, i) => `
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden">
+          <button onclick="toggleFAQ(${i})" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:none;border:none;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--text);text-align:left;gap:12px">
+            <span>${item.q}</span>
+            <span id="faq-icon-${i}" style="font-size:1.2rem;transition:.2s;flex-shrink:0">＋</span>
+          </button>
+          <div id="faq-answer-${i}" style="display:none;padding:0 20px 18px;color:var(--text-muted);font-size:.9rem;line-height:1.7">${item.a}</div>
+        </div>`).join('');
+    }
+
+    function toggleFAQ(i) {
+      const answer = document.getElementById(`faq-answer-${i}`);
+      const icon = document.getElementById(`faq-icon-${i}`);
+      const isOpen = answer.style.display !== 'none';
+      answer.style.display = isOpen ? 'none' : 'block';
+      icon.textContent = isOpen ? '＋' : '－';
+    }
+
+    function updatePlanCTAs() {
+      const user = DB.getCurrentUser();
+      const freeCTA = document.getElementById('free-cta');
+      const premiumCTA = document.getElementById('premium-cta');
+      if (!user) return;
+      if (user.plan === 'premium') {
+        premiumCTA.textContent = '✅ Tu plan actual';
+        premiumCTA.disabled = true;
+        premiumCTA.classList.add('btn-success');
+        premiumCTA.classList.remove('btn-primary');
+        freeCTA.textContent = 'Volver al plan gratis';
+        freeCTA.href = '#';
+        freeCTA.onclick = (e) => { e.preventDefault(); downgradePlanFromPage(); };
+      } else {
+        freeCTA.textContent = '✅ Tu plan actual';
+        freeCTA.style.pointerEvents = 'none';
+        freeCTA.style.opacity = '.6';
+      }
+    }
+
+    function handlePremiumCTA() {
+      const user = DB.getCurrentUser();
+      if (!user) { location.href = 'registro.html'; return; }
+      user.plan = 'premium';
+      user.featured = true;
+      DB.saveEntrepreneur(user);
+      showToast('¡Plan Premium activado! ⭐ Redirigiendo a tu panel...', 'success');
+      setTimeout(() => location.href = 'admin.html', 1400);
+    }
+
+    function downgradePlanFromPage() {
+      if (!confirm('¿Querés volver al plan gratuito?')) return;
+      const user = DB.getCurrentUser();
+      user.plan = 'free';
+      user.featured = false;
+      DB.saveEntrepreneur(user);
+      showToast('Volviste al plan gratuito', 'info');
+      updatePlanCTAs();
+    }
+  </script>
+</body>
+</html>

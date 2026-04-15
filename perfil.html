@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil — EmprendeDir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <a href="index.html" class="nav-logo">🚀 EmprendeDir</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="directorio.html">Directorio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <div id="nav-auth" style="display:flex;gap:8px;align-items:center"></div>
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+    <a href="index.html">🏠 Inicio</a>
+    <a href="directorio.html">🔍 Directorio</a>
+    <a href="planes.html">💎 Planes</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+  <!-- BREADCRUMB -->
+  <div style="background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:10px 0">
+    <div class="container" style="font-size:.85rem;color:var(--text-muted)">
+      <a href="index.html">Inicio</a> › <a href="directorio.html">Directorio</a> › <span id="breadcrumb-name">Perfil</span>
+    </div>
+  </div>
+
+  <!-- NOT FOUND -->
+  <div id="not-found" style="display:none">
+    <div class="empty-state" style="padding:120px 24px">
+      <div class="icon">😕</div>
+      <p style="font-size:1.2rem;font-weight:700;color:var(--text)">Emprendedor no encontrado</p>
+      <p>El perfil que buscas no existe o fue eliminado.</p>
+      <a href="directorio.html" class="btn btn-primary mt-16">Ver directorio</a>
+    </div>
+  </div>
+
+  <!-- PROFILE CONTENT -->
+  <div id="profile-content">
+    <!-- COVER -->
+    <div class="profile-cover" id="profile-cover">
+      <div class="profile-cover-overlay"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="profile-info-wrapper">
+      <div class="container" style="position:relative">
+        <div class="profile-avatar" id="profile-avatar"></div>
+        <div class="profile-info">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+            <div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <h1 class="profile-name" id="profile-name"></h1>
+                <span id="profile-plan-badge"></span>
+              </div>
+              <p class="profile-category" id="profile-category"></p>
+              <p class="profile-description" id="profile-description"></p>
+            </div>
+          </div>
+          <div class="profile-contact" id="profile-contact"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div style="background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:40">
+      <div class="container">
+        <div style="display:flex;gap:0">
+          <button class="tab-btn active" data-tab="products" onclick="switchTab('products')" style="padding:16px 24px;background:none;border:none;border-bottom:2px solid var(--primary);font-weight:600;color:var(--primary);font-size:.95rem;cursor:pointer">
+            🛍️ Productos
+          </button>
+          <button class="tab-btn" data-tab="info" onclick="switchTab('info')" style="padding:16px 24px;background:none;border:none;border-bottom:2px solid transparent;font-weight:600;color:var(--text-muted);font-size:.95rem;cursor:pointer">
+            ℹ️ Información
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: PRODUCTS -->
+    <section class="section-sm" id="tab-products">
+      <div class="container">
+        <div class="flex-between" style="margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-weight:700;font-size:1.2rem">Catálogo de productos</h2>
+            <p class="text-muted" id="products-count" style="font-size:.85rem;margin-top:4px"></p>
+          </div>
+          <div class="search-bar" style="max-width:320px;margin:0;padding:6px 6px 6px 12px">
+            <span>🔍</span>
+            <input id="product-search" type="text" placeholder="Buscar producto...">
+          </div>
+        </div>
+        <div class="grid-4" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB: INFO -->
+    <section class="section-sm" id="tab-info" style="display:none">
+      <div class="container" style="max-width:640px">
+        <div class="card" style="padding:32px">
+          <h2 style="font-weight:700;font-size:1.15rem;margin-bottom:20px">Sobre el emprendimiento</h2>
+          <div id="info-details"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  </main><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 EmprendeDir. Hecho con ❤️ para emprendedores.</p>
+        <a href="registro.html" class="btn btn-primary btn-sm">Publicar mi negocio →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let entrepreneur = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = getParam('id');
+      if (!id) { showNotFound(); return; }
+      entrepreneur = DB.getEntrepreneurById(id);
+      if (!entrepreneur) { showNotFound(); return; }
+      renderProfile(entrepreneur);
+      document.getElementById('product-search').addEventListener('input', e => filterProducts(e.target.value));
+    });
+
+    function showNotFound() {
+      document.getElementById('not-found').style.display = 'block';
+      document.getElementById('profile-content').style.display = 'none';
+    }
+
+    function renderProfile(ent) {
+      document.title = `${ent.name} — EmprendeDir`;
+      document.getElementById('breadcrumb-name').textContent = ent.name;
+
+      // Cover
+      const cover = document.getElementById('profile-cover');
+      if (ent.coverPhoto) {
+        cover.innerHTML = `<img src="${ent.coverPhoto}" alt="Portada"><div class="profile-cover-overlay"></div>`;
+      }
+
+      // Avatar
+      const avatar = document.getElementById('profile-avatar');
+      if (ent.avatarPhoto) {
+        avatar.innerHTML = `<img src="${ent.avatarPhoto}" alt="${ent.name}">`;
+      } else {
+        avatar.textContent = avatarInitials(ent.name);
+      }
+
+      // Info
+      document.getElementById('profile-name').textContent = ent.name;
+      document.getElementById('profile-category').innerHTML = `${categoryIcon(ent.category)} ${ent.category}`;
+      document.getElementById('profile-description').textContent = ent.description;
+      document.getElementById('profile-plan-badge').innerHTML = ent.plan === 'premium'
+        ? '<span class="badge badge-premium">⭐ Premium</span>'
+        : '<span class="badge badge-free">Plan Gratis</span>';
+
+      // Contact
+      const contact = document.getElementById('profile-contact');
+      let contactHTML = '';
+      if (ent.whatsapp) {
+        const msg = encodeURIComponent(`Hola! Te contacto desde EmprendeDir, vi tu perfil de ${ent.name}.`);
+        contactHTML += `<a href="https://wa.me/${ent.whatsapp}?text=${msg}" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Contactar por WhatsApp</a>`;
+      }
+      if (ent.instagram) {
+        contactHTML += `<a href="https://instagram.com/${ent.instagram}" target="_blank" rel="noopener" class="btn btn-instagram">📷 Ver en Instagram</a>`;
+      }
+      if (!contactHTML) contactHTML = '<p class="text-muted" style="font-size:.9rem">Este emprendedor no configuró medios de contacto aún.</p>';
+      contact.innerHTML = contactHTML;
+
+      // Products
+      document.getElementById('products-count').textContent =
+        `${ent.products.length} producto${ent.products.length !== 1 ? 's' : ''} disponible${ent.products.length !== 1 ? 's' : ''}`;
+      renderProducts(ent.products);
+
+      // Info tab
+      document.getElementById('info-details').innerHTML = `
+        <div class="divider" style="margin:0 0 16px"></div>
+        ${infoRow('Categoría', `${categoryIcon(ent.category)} ${ent.category}`)}
+        ${ent.whatsapp ? infoRow('WhatsApp', `<a href="https://wa.me/${ent.whatsapp}" target="_blank">+${ent.whatsapp}</a>`) : ''}
+        ${ent.instagram ? infoRow('Instagram', `<a href="https://instagram.com/${ent.instagram}" target="_blank">@${ent.instagram}</a>`) : ''}
+        ${infoRow('Plan', ent.plan === 'premium' ? '⭐ Premium' : 'Gratis')}
+        ${infoRow('Productos', `${ent.products.length} publicado${ent.products.length !== 1 ? 's' : ''}`)}
+      `;
+    }
+
+    function infoRow(label, value) {
+      return `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:.9rem">
+        <span style="color:var(--text-muted);font-weight:500">${label}</span>
+        <span style="font-weight:600">${value}</span>
+      </div>`;
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('products-grid');
+      if (products.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+          <div class="icon">📦</div>
+          <p>Este emprendedor todavía no publicó productos.</p>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = products.map(renderProductCard).join('');
+    }
+
+    function filterProducts(q) {
+      if (!entrepreneur) return;
+      const filtered = entrepreneur.products.filter(p =>
+        p.name.toLowerCase().includes(q.toLowerCase()) ||
+        p.description.toLowerCase().includes(q.toLowerCase())
+      );
+      renderProducts(filtered);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.style.borderBottomColor = isActive ? 'var(--primary)' : 'transparent';
+        btn.style.color = isActive ? 'var(--primary)' : 'var(--text-muted)';
+        btn.classList.toggle('active', isActive);
+      });
+      document.getElementById('tab-products').style.display = tab === 'products' ? '' : 'none';
+      document.getElementById('tab-info').style.display = tab === 'info' ? '' : 'none';
+    }
+  </script>
+</body>
+</html>

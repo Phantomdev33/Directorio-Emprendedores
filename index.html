@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmprendeDir — Directorio de Emprendedores</title>
+  <meta name="description" content="Encontrá emprendedores locales, explorá sus productos y contactalos directo por WhatsApp o Instagram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <a href="index.html" class="nav-logo">🚀 EmprendeDir</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+        <li><a href="directorio.html">Directorio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <div id="nav-auth" style="display:flex;gap:8px;align-items:center">
+          <a href="registro.html" class="btn btn-outline btn-sm">Registrarme</a>
+          <a href="registro.html#login" class="btn btn-primary btn-sm">Ingresar</a>
+        </div>
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+    <a href="index.html">🏠 Inicio</a>
+    <a href="directorio.html">🔍 Directorio</a>
+    <a href="planes.html">💎 Planes</a>
+    <a href="registro.html">📝 Registrarme</a>
+    <a href="registro.html#login">🔑 Ingresar</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">✨ El directorio de emprendedores #1</div>
+      <h1>Tu negocio merece un<br><em>espacio profesional</em></h1>
+      <p>Conectamos emprendedores que operan en redes sociales con compradores reales. Crea tu perfil gratis y empieza a vender hoy.</p>
+      <div class="hero-actions">
+        <a href="registro.html" class="btn btn-lg btn-white">🚀 Crear mi perfil gratis</a>
+        <a href="directorio.html" class="btn btn-lg btn-outline-white">Explorar directorio</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-count">0</strong><span>Emprendedores</span></div>
+        <div class="hero-stat"><strong id="stat-products">0</strong><span>Productos publicados</span></div>
+        <div class="hero-stat"><strong id="stat-categories">12</strong><span>Categorías</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <span style="font-size:1.1rem">🔍</span>
+        <input id="hero-search" type="text" placeholder="Buscar emprendedor o producto...">
+        <select id="hero-category" data-categories>
+          <option value="">Todas las categorías</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="goSearch()">Buscar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">⭐ Emprendedores Destacados</h2>
+        <p class="section-subtitle">Conoce los negocios Premium del directorio</p>
+      </div>
+      <div class="grid-3" id="featured-grid">
+        <div class="loading-spinner"></div>
+      </div>
+      <div class="text-center mt-24">
+        <a href="directorio.html" class="btn btn-outline btn-lg">Ver todos los emprendedores →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Explora por categoría</h2>
+        <p class="section-subtitle">Encontra lo que buscás en un click</p>
+      </div>
+      <div class="grid-4" id="categories-grid"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <p class="section-subtitle">En 3 pasos tienes tu negocio en línea</p>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="padding:32px;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:16px">📝</div>
+          <h3 style="margin-bottom:8px;font-weight:700">1. Crea tu perfil</h3>
+          <p class="text-muted" style="font-size:.9rem;line-height:1.6">Registra tu emprendimiento con nombre, descripción, rubro y foto de portada. Es gratis.</p>
+        </div>
+        <div class="card" style="padding:32px;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:16px">🛍️</div>
+          <h3 style="margin-bottom:8px;font-weight:700">2. Publica tu catálogo</h3>
+          <p class="text-muted" style="font-size:.9rem;line-height:1.6">Sube tus productos con foto, nombre, precio y descripción. El plan gratis incluye 5 productos.</p>
+        </div>
+        <div class="card" style="padding:32px;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:16px">💬</div>
+          <h3 style="margin-bottom:8px;font-weight:700">3. Conecta con compradores</h3>
+          <p class="text-muted" style="font-size:.9rem;line-height:1.6">Los clientes te contactan directo por WhatsApp o Instagram desde tu página pública.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PLANES -->
+  <section class="section" style="background:linear-gradient(135deg,var(--primary),#9333ea);color:#fff;text-align:center">
+    <div class="container">
+      <h2 style="font-size:2rem;font-weight:800;margin-bottom:12px">¿Quieres más alcance?</h2>
+      <p style="opacity:.9;font-size:1.05rem;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto">Pasa al plan Premium y destacá tu emprendimiento, publicá productos ilimitados y aparecé primero en el directorio.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="planes.html" class="btn btn-lg" style="background:#fff;color:var(--primary);font-weight:700">Ver planes →</a>
+        <a href="registro.html" class="btn btn-lg btn-outline-white">Empezar gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT ENTREPRENEURS -->
+  <section class="section">
+    <div class="container">
+      <div class="flex-between section-header">
+        <div>
+          <h2 class="section-title mb-0">🆕 Nuevos en el directorio</h2>
+          <p class="text-muted mt-8">Los últimos en sumarse</p>
+        </div>
+        <a href="directorio.html" class="btn btn-outline">Ver todos</a>
+      </div>
+      <div class="grid-3" id="recent-grid">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  </main><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">🚀 EmprendeDir</div>
+          <p>El espacio profesional para emprendedores que quieren crecer más allá de las redes sociales.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="directorio.html">Directorio</a></li>
+            <li><a href="registro.html">Registrarme</a></li>
+            <li><a href="planes.html">Planes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Para emprendedores</h4>
+          <ul>
+            <li><a href="registro.html">Crear perfil gratis</a></li>
+            <li><a href="admin.html">Mi panel</a></li>
+            <li><a href="planes.html#premium">Plan Premium</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul id="footer-categories"></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 EmprendeDir. Hecho con ❤️ para emprendedores.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+          <a href="#" class="social-link" aria-label="Facebook">👥</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateCategorySelects('select[data-categories]', true);
+      renderHomePage();
+      renderFooterCategories();
+    });
+
+    function goSearch() {
+      const q = document.getElementById('hero-search').value.trim();
+      const cat = document.getElementById('hero-category').value;
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (cat) params.set('cat', cat);
+      location.href = `directorio.html?${params.toString()}`;
+    }
+
+    document.getElementById('hero-search')?.addEventListener('keydown', e => { if (e.key === 'Enter') goSearch(); });
+
+    function renderHomePage() {
+      const all = DB.getEntrepreneurs();
+      // Stats
+      const totalProducts = all.reduce((sum, e) => sum + e.products.length, 0);
+      document.getElementById('stat-count').textContent = all.length;
+      document.getElementById('stat-products').textContent = totalProducts;
+
+      // Featured
+      const featured = all.filter(e => e.plan === 'premium' && e.featured);
+      const featuredGrid = document.getElementById('featured-grid');
+      if (featured.length === 0) {
+        featuredGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon">⭐</div><p>Aún no hay emprendedores destacados.</p></div>`;
+      } else {
+        featuredGrid.innerHTML = featured.slice(0, 3).map(renderEntrepreneurCard).join('');
+      }
+
+      // Recent
+      const recent = [...all].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3);
+      const recentGrid = document.getElementById('recent-grid');
+      recentGrid.innerHTML = recent.length
+        ? recent.map(renderEntrepreneurCard).join('')
+        : `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🆕</div><p>Aún no hay emprendedores registrados.</p></div>`;
+
+      // Categories grid
+      const categoriesGrid = document.getElementById('categories-grid');
+      const catCounts = {};
+      all.forEach(e => { catCounts[e.category] = (catCounts[e.category] || 0) + 1; });
+      categoriesGrid.innerHTML = [
+        'Moda y Accesorios','Gastronomía','Tecnología y Servicios','Arte y Diseño',
+        'Hogar y Jardín','Salud y Bienestar','Belleza y Cuidado Personal','Otros'
+      ].map(cat => `
+        <a href="directorio.html?cat=${encodeURIComponent(cat)}" class="card" style="padding:24px;text-align:center;text-decoration:none;color:var(--text)">
+          <div style="font-size:2rem;margin-bottom:8px">${categoryIcon(cat)}</div>
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">${cat}</div>
+          <div style="font-size:.8rem;color:var(--text-muted)">${catCounts[cat] || 0} emprendedor${(catCounts[cat] || 0) !== 1 ? 'es' : ''}</div>
+        </a>`).join('');
+    }
+
+    function renderFooterCategories() {
+      const cats = ['Moda y Accesorios','Gastronomía','Tecnología y Servicios','Arte y Diseño','Hogar y Jardín','Otros'];
+      document.getElementById('footer-categories').innerHTML = cats.map(c =>
+        `<li><a href="directorio.html?cat=${encodeURIComponent(c)}">${c}</a></li>`
+      ).join('');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro — EmprendeDir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <a href="index.html" class="nav-logo">🚀 EmprendeDir</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="directorio.html">Directorio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+    <a href="index.html">🏠 Inicio</a>
+    <a href="directorio.html">🔍 Directorio</a>
+    <a href="planes.html">💎 Planes</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+  <!-- TABS TOGGLE -->
+  <div class="form-section">
+    <!-- Tab Switcher -->
+    <div style="display:flex;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-bottom:24px;gap:4px">
+      <button id="tab-register-btn" onclick="showTab('register')"
+        style="flex:1;padding:10px;border:none;border-radius:var(--radius-sm);font-weight:700;font-size:.9rem;cursor:pointer;background:var(--primary);color:#fff;transition:all .2s">
+        📝 Crear cuenta
+      </button>
+      <button id="tab-login-btn" onclick="showTab('login')"
+        style="flex:1;padding:10px;border:none;border-radius:var(--radius-sm);font-weight:700;font-size:.9rem;cursor:pointer;background:transparent;color:var(--text-muted);transition:all .2s">
+        🔑 Ingresar
+      </button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="tab-register">
+      <div class="form-card">
+        <h1 class="form-title">Creá tu perfil gratuito</h1>
+        <p class="form-subtitle">Completá los datos de tu emprendimiento y empezá a vender hoy.</p>
+
+        <form id="register-form" novalidate>
+          <!-- BRAND SECTION -->
+          <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Tu emprendimiento</p>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Nombre del emprendimiento <span class="required">*</span></label>
+            <input class="form-control" id="reg-name" type="text" placeholder="Ej: Luna Accesorios" maxlength="60" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-category">Categoría <span class="required">*</span></label>
+            <select class="form-control" id="reg-category" data-categories required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-description">Descripción <span class="required">*</span></label>
+            <textarea class="form-control" id="reg-description" rows="3" placeholder="Cuentanos brevemente qué vendes y qué te hace especial..." maxlength="300" required></textarea>
+            <p class="form-hint"><span id="desc-count">0</span>/300 caracteres</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Foto de portada</label>
+            <div class="upload-area" id="cover-upload">
+              <input type="file" id="reg-cover" accept="image/*" onchange="previewImage('reg-cover','cover-preview','cover-upload')">
+              <div class="upload-icon">🖼️</div>
+              <p class="upload-text">Haz clic o arrastrá una imagen (recomendado 1200×400px)</p>
+            </div>
+            <img id="cover-preview" class="upload-preview" style="display:none" alt="Vista previa portada">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Foto de perfil / logo</label>
+            <div class="upload-area" id="avatar-upload">
+              <input type="file" id="reg-avatar" accept="image/*" onchange="previewImage('reg-avatar','avatar-preview','avatar-upload')">
+              <div class="upload-icon">🤳</div>
+              <p class="upload-text">Haz clic para subir tu logo o foto (cuadrada recomendada)</p>
+            </div>
+            <img id="avatar-preview" class="upload-preview" style="display:none;max-height:120px;width:120px;border-radius:50%;object-fit:cover" alt="Vista previa avatar">
+          </div>
+
+          <div class="divider"></div>
+          <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Contacto</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-whatsapp">WhatsApp</label>
+              <input class="form-control" id="reg-whatsapp" type="tel" placeholder="5491123456789 (sin +)" maxlength="20">
+              <p class="form-hint">Número internacional sin el + (ej: 5491112345678)</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-instagram">Instagram</label>
+              <input class="form-control" id="reg-instagram" type="text" placeholder="tu.usuario (sin @)" maxlength="40">
+              <p class="form-hint">Solo el nombre de usuario, sin @</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Acceso</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email <span class="required">*</span></label>
+              <input class="form-control" id="reg-email" type="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Contraseña <span class="required">*</span></label>
+              <input class="form-control" id="reg-password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            </div>
+          </div>
+
+          <p id="register-error" style="color:var(--danger);font-size:.88rem;display:none;margin-bottom:12px"></p>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🚀 Crear mi perfil gratis</button>
+          <p class="text-muted text-center mt-16" style="font-size:.82rem">
+            Al registrarte aceptas los <a href="#">términos y condiciones</a>. Plan gratuito incluye hasta 5 productos.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="tab-login" style="display:none">
+      <div class="form-card">
+        <h1 class="form-title">Bienvenido de vuelta</h1>
+        <p class="form-subtitle">Ingresa con el email que usaste al registrarte.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email <span class="required">*</span></label>
+            <input class="form-control" id="login-email" type="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Contraseña <span class="required">*</span></label>
+            <input class="form-control" id="login-password" type="password" placeholder="Tu contraseña" required>
+          </div>
+
+          <p id="login-error" style="color:var(--danger);font-size:.88rem;display:none;margin-bottom:12px"></p>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🔑 Ingresar</button>
+
+          <div class="divider"></div>
+          <div style="text-align:center">
+            <p class="text-muted" style="font-size:.88rem;margin-bottom:12px">¿Eres uno de los emprendedores de demostración?</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center" id="demo-logins"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  </main><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 EmprendeDir.</p>
+        <a href="directorio.html" class="btn btn-ghost btn-sm">← Volver al directorio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateCategorySelects('select[data-categories]');
+
+      // Check if came with #login hash
+      if (location.hash === '#login') showTab('login');
+
+      // Desc counter
+      document.getElementById('reg-description')?.addEventListener('input', function() {
+        document.getElementById('desc-count').textContent = this.value.length;
+      });
+
+      // Register
+      document.getElementById('register-form')?.addEventListener('submit', handleRegister);
+      // Login
+      document.getElementById('login-form')?.addEventListener('submit', handleLogin);
+
+      // Demo logins
+      renderDemoLogins();
+
+      // If already logged in, redirect
+      if (DB.getCurrentUser()) location.href = 'admin.html';
+    });
+
+    function showTab(tab) {
+      document.getElementById('tab-register').style.display = tab === 'register' ? '' : 'none';
+      document.getElementById('tab-login').style.display = tab === 'login' ? '' : 'none';
+      document.getElementById('tab-register-btn').style.background = tab === 'register' ? 'var(--primary)' : 'transparent';
+      document.getElementById('tab-register-btn').style.color = tab === 'register' ? '#fff' : 'var(--text-muted)';
+      document.getElementById('tab-login-btn').style.background = tab === 'login' ? 'var(--primary)' : 'transparent';
+      document.getElementById('tab-login-btn').style.color = tab === 'login' ? '#fff' : 'var(--text-muted)';
+    }
+
+    function previewImage(inputId, previewId, areaId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      if (!input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    function getImageBase64(inputId) {
+      return new Promise(resolve => {
+        const input = document.getElementById(inputId);
+        if (!input.files[0]) { resolve(''); return; }
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(input.files[0]);
+      });
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const errorEl = document.getElementById('register-error');
+      errorEl.style.display = 'none';
+
+      const name = document.getElementById('reg-name').value.trim();
+      const category = document.getElementById('reg-category').value;
+      const description = document.getElementById('reg-description').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const whatsapp = document.getElementById('reg-whatsapp').value.trim().replace(/\D/g, '');
+      const instagram = document.getElementById('reg-instagram').value.trim().replace('@', '');
+
+      if (!name || !category || !description || !email || !password) {
+        errorEl.textContent = 'Por favor completá todos los campos obligatorios.';
+        errorEl.style.display = 'block'; return;
+      }
+      if (password.length < 6) {
+        errorEl.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        errorEl.style.display = 'block'; return;
+      }
+
+      // Check email unique
+      const existing = DB.getEntrepreneurs().find(e => e.email === email);
+      if (existing) {
+        errorEl.textContent = 'Ya existe una cuenta con ese email.';
+        errorEl.style.display = 'block'; return;
+      }
+
+      const submitBtn = e.target.querySelector('[type=submit]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Creando perfil...';
+
+      const coverPhoto = await getImageBase64('reg-cover');
+      const avatarPhoto = await getImageBase64('reg-avatar');
+
+      const entrepreneur = {
+        id: crypto.randomUUID(),
+        name, category, description, email, password,
+        whatsapp, instagram, coverPhoto, avatarPhoto,
+        plan: 'free', featured: false,
+        products: [], createdAt: Date.now()
+      };
+
+      DB.saveEntrepreneur(entrepreneur);
+      DB.setCurrentUser(entrepreneur.id);
+      showToast('¡Perfil creado con éxito! Bienvenido/a 🎉', 'success');
+      setTimeout(() => location.href = 'admin.html', 1200);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const errorEl = document.getElementById('login-error');
+      errorEl.style.display = 'none';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const ent = DB.getEntrepreneurs().find(e => e.email === email && e.password === password);
+      if (!ent) {
+        errorEl.textContent = 'Email o contraseña incorrectos.';
+        errorEl.style.display = 'block'; return;
+      }
+
+      DB.setCurrentUser(ent.id);
+      showToast(`¡Bienvenido/a de vuelta, ${ent.name}! 👋`, 'success');
+      setTimeout(() => location.href = 'admin.html', 1000);
+    }
+
+    function renderDemoLogins() {
+      const demos = DB.getEntrepreneurs().filter(e => e.id.startsWith('demo-'));
+      const container = document.getElementById('demo-logins');
+      if (!container) return;
+      container.innerHTML = demos.map(d => `
+        <button class="btn btn-ghost btn-sm" onclick="quickLogin('${d.id}')" style="font-size:.78rem">
+          ${avatarInitials(d.name)} ${d.name}
+        </button>`).join('');
+    }
+
+    function quickLogin(id) {
+      DB.setCurrentUser(id);
+      showToast('Sesión iniciada como demo', 'info');
+      setTimeout(() => location.href = 'admin.html', 800);
+    }
+  </script>
+</body>
+</html>

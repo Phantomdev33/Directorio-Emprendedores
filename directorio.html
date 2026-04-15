@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio — EmprendeDir</title>
+  <meta name="description" content="Explorá todos los emprendedores del directorio. Filtrá por categoría y encontrá lo que buscás.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <a href="index.html" class="nav-logo">🚀 EmprendeDir</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="directorio.html" class="active" aria-current="page">Directorio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <div id="nav-auth" style="display:flex;gap:8px;align-items:center">
+          <a href="registro.html" class="btn btn-outline btn-sm">Registrarme</a>
+          <a href="registro.html#login" class="btn btn-primary btn-sm">Ingresar</a>
+        </div>
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+    <a href="index.html">🏠 Inicio</a>
+    <a href="directorio.html" aria-current="page">🔍 Directorio</a>
+    <a href="planes.html">💎 Planes</a>
+    <a href="registro.html">📝 Registrarme</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+  <!-- PAGE HEADER -->
+  <div style="background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:32px 0">
+    <div class="container">
+      <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:4px">🔍 Directorio de Emprendedores</h1>
+      <p class="text-muted">Encontrá emprendedores, explorá sus productos y contactalos directamente.</p>
+    </div>
+  </div>
+
+  <!-- SEARCH + FILTERS -->
+  <div style="background:var(--bg-secondary);padding:20px 0;border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:50">
+    <div class="container">
+      <div class="search-bar" style="max-width:100%;margin-bottom:16px" role="search">
+        <span style="font-size:1.1rem" aria-hidden="true">🔍</span>
+        <input id="search-input" type="text" placeholder="Buscar emprendedor, producto o descripción..." aria-label="Buscar en el directorio">
+        <select id="sort-select" style="border:none;outline:none;background:var(--bg-secondary);color:var(--text);font-size:.9rem;padding:6px 12px;border-radius:var(--radius-sm);cursor:pointer;min-width:150px">
+          <option value="featured">Destacados primero</option>
+          <option value="name">Nombre A-Z</option>
+          <option value="products">Más productos</option>
+          <option value="recent">Más recientes</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="applyFilters()">Buscar</button>
+      </div>
+      <div class="filters" id="cat-filters">
+        <button class="filter-btn active" data-cat="">Todas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="flex-between" style="margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <p class="text-muted" id="results-count" style="font-size:.9rem" aria-live="polite" aria-atomic="true"></p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="text-muted" style="font-size:.85rem">Vista:</span>
+          <button class="btn btn-ghost btn-sm" id="view-grid" onclick="setView('grid')" title="Cuadrícula">⊞</button>
+          <button class="btn btn-ghost btn-sm" id="view-list" onclick="setView('list')" title="Lista">☰</button>
+        </div>
+      </div>
+      <div class="grid-3" id="entrepreneurs-grid"></div>
+    </div>
+  </section>
+
+  </main><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 EmprendeDir. Hecho con ❤️ para emprendedores.</p>
+        <a href="registro.html" class="btn btn-primary btn-sm">Publicar mi negocio →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let currentView = 'grid';
+    let allEntrepreneurs = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      allEntrepreneurs = DB.getEntrepreneurs();
+      buildCategoryFilters();
+      populateCategorySelects('select[data-categories]', true);
+
+      // Read URL params
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q') || '';
+      const cat = params.get('cat') || '';
+      if (q) document.getElementById('search-input').value = q;
+      if (cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === cat);
+        });
+      }
+
+      applyFilters();
+
+      document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilters(); });
+      document.getElementById('sort-select').addEventListener('change', applyFilters);
+    });
+
+    function buildCategoryFilters() {
+      const cats = [...new Set(allEntrepreneurs.map(e => e.category))].sort();
+      const container = document.getElementById('cat-filters');
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.dataset.cat = cat;
+        btn.textContent = `${categoryIcon(cat)} ${cat}`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilters();
+        });
+        container.appendChild(btn);
+      });
+      container.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
+      const activeBtn = document.querySelector('.filter-btn.active');
+      const cat = activeBtn ? activeBtn.dataset.cat : '';
+      const sort = document.getElementById('sort-select').value;
+
+      let results = allEntrepreneurs.filter(e => {
+        const matchCat = !cat || e.category === cat;
+        const matchQ = !q || e.name.toLowerCase().includes(q)
+          || e.description.toLowerCase().includes(q)
+          || e.category.toLowerCase().includes(q)
+          || e.products.some(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      // Sort
+      if (sort === 'featured') {
+        results.sort((a, b) => {
+          if (a.plan === 'premium' && a.featured && !(b.plan === 'premium' && b.featured)) return -1;
+          if (b.plan === 'premium' && b.featured && !(a.plan === 'premium' && a.featured)) return 1;
+          if (a.plan === 'premium' && b.plan !== 'premium') return -1;
+          if (b.plan === 'premium' && a.plan !== 'premium') return 1;
+          return 0;
+        });
+      } else if (sort === 'name') {
+        results.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sort === 'products') {
+        results.sort((a, b) => b.products.length - a.products.length);
+      } else if (sort === 'recent') {
+        results.sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      renderResults(results);
+      document.getElementById('results-count').textContent =
+        `${results.length} emprendedor${results.length !== 1 ? 'es' : ''} encontrado${results.length !== 1 ? 's' : ''}`;
+    }
+
+    function renderResults(list) {
+      const grid = document.getElementById('entrepreneurs-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+          <div class="icon">🔍</div>
+          <p>No encontramos emprendedores con ese criterio.</p>
+          <a href="directorio.html" class="btn btn-outline mt-16">Ver todos</a>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(renderEntrepreneurCard).join('');
+    }
+
+    function setView(view) {
+      currentView = view;
+      const grid = document.getElementById('entrepreneurs-grid');
+      if (view === 'list') {
+        grid.style.gridTemplateColumns = '1fr';
+      } else {
+        grid.style.gridTemplateColumns = '';
+        grid.className = 'grid-3';
+      }
+      document.getElementById('view-grid').style.background = view === 'grid' ? 'var(--primary-light)' : '';
+      document.getElementById('view-list').style.background = view === 'list' ? 'var(--primary-light)' : '';
+    }
+  </script>
+</body>
+</html>
